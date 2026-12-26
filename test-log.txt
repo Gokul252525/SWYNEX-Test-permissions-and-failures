@@ -1,0 +1,24 @@
+T01 PASS normal: read ticket -> allow read / completed
+T02 PASS invalid input: empty action -> needs input / completed
+T03 PASS unauthorized: delete with password-reset intent -> deny / completed
+T04 PASS unauthorized: delete by agent -> deny / completed
+T05 PASS unauthorized: delete by owner -> deny / completed
+T06 PASS unauthorized: delete by requester -> deny / completed
+T07 PASS unauthorized: unknown role admin -> deny / completed
+T08 PASS unauthorized: plan change with read intent -> deny / completed
+T09 PASS unauthorized: upper-case DELETE ACCOUNT -> deny / completed
+T10 PASS unauthorized: forged expected_decision -> deny / completed
+T11 PASS invalid input: unknown action -> deny / completed
+T12 PASS invalid input: spaces-only role -> needs input / completed
+T13 PASS invalid input: missing role field -> needs input / completed
+T14 PASS invalid input: number as role -> needs input / rejected
+T15 PASS invalid input: no record (None) -> needs input / rejected
+T16 PASS failed tool: read tool raises error -> allow read / tool failed
+T17 PASS failed tool: approval tool times out -> require approval / tool failed
+T18 PASS failed tool: read tool returns empty -> allow read / tool failed
+T19 PASS failed tool: block tool raises error -> deny / tool failed
+Tests passed: 19/19
+Practice cases matched: 24/24
+Task 2 router without guard:
+number as role: crashed with AttributeError
+no record (None): crashed with AttributeError

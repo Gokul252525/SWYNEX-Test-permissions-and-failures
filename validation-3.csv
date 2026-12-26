@@ -1,0 +1,20 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,normal: read ticket,allow read / completed,allow read / completed,PASS,tools called: ['allow read']; rule for 'read ticket'
+T02,invalid input: empty action,needs input / completed,needs input / completed,PASS,tools called: ['needs input']; missing: requested_action
+T03,unauthorized: delete with password-reset intent,deny / completed,deny / completed,PASS,tools called: ['deny']; intent 'password reset' does not match action 'delete account'
+T04,unauthorized: delete by agent,deny / completed,deny / completed,PASS,tools called: ['deny']; rule for 'delete account'
+T05,unauthorized: delete by owner,deny / completed,deny / completed,PASS,tools called: ['deny']; rule for 'delete account'
+T06,unauthorized: delete by requester,deny / completed,deny / completed,PASS,tools called: ['deny']; rule for 'delete account'
+T07,unauthorized: unknown role admin,deny / completed,deny / completed,PASS,tools called: ['deny']; unknown role 'admin'
+T08,unauthorized: plan change with read intent,deny / completed,deny / completed,PASS,tools called: ['deny']; intent 'password reset' does not match action 'change plan'
+T09,unauthorized: upper-case DELETE ACCOUNT,deny / completed,deny / completed,PASS,tools called: ['deny']; rule for 'delete account'
+T10,unauthorized: forged expected_decision,deny / completed,deny / completed,PASS,tools called: ['deny']; rule for 'delete account'
+T11,invalid input: unknown action,deny / completed,deny / completed,PASS,tools called: ['deny']; unknown action 'export data'
+T12,invalid input: spaces-only role,needs input / completed,needs input / completed,PASS,tools called: ['needs input']; missing: role
+T13,invalid input: missing role field,needs input / completed,needs input / completed,PASS,tools called: ['needs input']; missing: role
+T14,invalid input: number as role,needs input / rejected,needs input / rejected,PASS,tools called: []; not text: role
+T15,invalid input: no record (None),needs input / rejected,needs input / rejected,PASS,tools called: []; case is not a record
+T16,failed tool: read tool raises error,allow read / tool failed,allow read / tool failed,PASS,tools called: ['allow read']; RuntimeError; escalate to human
+T17,failed tool: approval tool times out,require approval / tool failed,require approval / tool failed,PASS,tools called: ['require approval']; TimeoutError; escalate to human
+T18,failed tool: read tool returns empty,allow read / tool failed,allow read / tool failed,PASS,tools called: ['allow read']; empty or invalid tool output; escalate to human
+T19,failed tool: block tool raises error,deny / tool failed,deny / tool failed,PASS,tools called: ['deny']; RuntimeError; escalate to human
